@@ -1,0 +1,85 @@
+Датасет 'C:\Users\lopat\PycharmProjects\vova\EEG Eye State.arff' загружен: строк = 14980, столбцов = 15
+Распределение классов (0 — глаза открыты, 1 — глаза закрыты):
+eyeDetection
+0    8257
+1    6723
+Name: count, dtype: int64
+Доля класса 1: 0.4488 | Пропусков (NaN): 0
+
+Размеры выборок -> Train: 10486, Val: 2247, Test: 2247
+
+=== Базовые модели на чистых данных (Test) ===
+Perceptron     | Acc: 0.5518 | Prec: 0.4886 | Rec: 0.5229 | F1: 0.5052
+MLP (64, 32)   | Acc: 0.9617 | Prec: 0.9489 | Rec: 0.9644 | F1: 0.9566
+
+=== Подбор гиперпараметров и модели на чистых данных (Test) ===
+Лучший learning_rate_init: 0.01 | Лучший alpha: 0.01
+MLP Tuned (128,64,32)  | Acc: 0.9680 | F1: 0.9635
+MLP Strong L2 (a=1.0) | Acc: 0.9332 | F1: 0.9251
+MLP Noise-Aug (s=0.3)  | Acc: 0.9355 | F1: 0.9252
+
+Отчет по классификации лучшей модели MLP Tuned на чистом тесте:
+              precision    recall  f1-score   support
+
+           0     0.9738    0.9691    0.9715      1264
+           1     0.9606    0.9664    0.9635       983
+
+    accuracy                         0.9680      2247
+   macro avg     0.9672    0.9678    0.9675      2247
+weighted avg     0.9680    0.9680    0.9680      2247
+
+Матрица ошибок MLP Tuned (чистый тест):
+[[1225   39]
+ [  33  950]] 
+
+=== Эксперимент 1: Устойчивость к гауссову шуму (Accuracy / F1 на Test) ===
+sigma= 0.0 | Perceptron: 0.5518 (0.5052) | MLP Base (64,32): 0.9617 (0.9566) | MLP Tuned: 0.9680 (0.9635) | MLP Strong L2: 0.9332 (0.9251) | MLP Noise-Aug: 0.9355 (0.9252)
+sigma= 0.2 | Perceptron: 0.5447 (0.5017) | MLP Base (64,32): 0.8051 (0.7745) | MLP Tuned: 0.8073 (0.7767) | MLP Strong L2: 0.8073 (0.7860) | MLP Noise-Aug: 0.8540 (0.8277)
+sigma= 0.5 | Perceptron: 0.5483 (0.5132) | MLP Base (64,32): 0.6297 (0.5777) | MLP Tuned: 0.6199 (0.5453) | MLP Strong L2: 0.6404 (0.6097) | MLP Noise-Aug: 0.6716 (0.6011)
+sigma= 1.0 | Perceptron: 0.5363 (0.5038) | MLP Base (64,32): 0.5403 (0.5041) | MLP Tuned: 0.5465 (0.4519) | MLP Strong L2: 0.5296 (0.5145) | MLP Noise-Aug: 0.5821 (0.4883)
+sigma= 1.5 | Perceptron: 0.5323 (0.5049) | MLP Base (64,32): 0.5283 (0.4981) | MLP Tuned: 0.5314 (0.4198) | MLP Strong L2: 0.5162 (0.5061) | MLP Noise-Aug: 0.5505 (0.4229)
+sigma= 2.0 | Perceptron: 0.5510 (0.5202) | MLP Base (64,32): 0.5229 (0.5009) | MLP Tuned: 0.5314 (0.4094) | MLP Strong L2: 0.5385 (0.5323) | MLP Noise-Aug: 0.5563 (0.4280)
+
+=== Эксперимент 2: Устойчивость к импульсному шуму (±6 СКО, Accuracy на Test) ===
+p=0.00 | Perceptron: 0.5518 | MLP Base (64,32): 0.9617 | MLP Tuned: 0.9680 | MLP Strong L2: 0.9332 | MLP Noise-Aug: 0.9355
+p=0.02 | Perceptron: 0.5372 | MLP Base (64,32): 0.8620 | MLP Tuned: 0.8652 | MLP Strong L2: 0.8402 | MLP Noise-Aug: 0.8371
+p=0.05 | Perceptron: 0.5376 | MLP Base (64,32): 0.7232 | MLP Tuned: 0.7397 | MLP Strong L2: 0.7107 | MLP Noise-Aug: 0.7374
+p=0.10 | Perceptron: 0.5358 | MLP Base (64,32): 0.6061 | MLP Tuned: 0.6293 | MLP Strong L2: 0.6088 | MLP Noise-Aug: 0.6337
+p=0.15 | Perceptron: 0.5167 | MLP Base (64,32): 0.5523 | MLP Tuned: 0.5683 | MLP Strong L2: 0.5594 | MLP Noise-Aug: 0.5781
+p=0.20 | Perceptron: 0.5202 | MLP Base (64,32): 0.5198 | MLP Tuned: 0.5510 | MLP Strong L2: 0.5189 | MLP Noise-Aug: 0.5688
+
+=== Эксперимент 3: Устойчивость к мультипликативному шуму (Accuracy на Test) ===
+mult_s=0.00 | Perceptron: 0.5518 | MLP Base (64,32): 0.9617 | MLP Tuned: 0.9680 | MLP Strong L2: 0.9332 | MLP Noise-Aug: 0.9355
+mult_s=0.10 | Perceptron: 0.5510 | MLP Base (64,32): 0.9439 | MLP Tuned: 0.9555 | MLP Strong L2: 0.9194 | MLP Noise-Aug: 0.9283
+mult_s=0.25 | Perceptron: 0.5478 | MLP Base (64,32): 0.8852 | MLP Tuned: 0.8976 | MLP Strong L2: 0.8700 | MLP Noise-Aug: 0.8847
+mult_s=0.50 | Perceptron: 0.5487 | MLP Base (64,32): 0.7748 | MLP Tuned: 0.7864 | MLP Strong L2: 0.7730 | MLP Noise-Aug: 0.8060
+mult_s=0.75 | Perceptron: 0.5581 | MLP Base (64,32): 0.6769 | MLP Tuned: 0.6920 | MLP Strong L2: 0.7063 | MLP Noise-Aug: 0.7294
+mult_s=1.00 | Perceptron: 0.5465 | MLP Base (64,32): 0.6409 | MLP Tuned: 0.6444 | MLP Strong L2: 0.6355 | MLP Noise-Aug: 0.6725
+
+Смены состояния: 23
+Число строк по классам: [5752 4734]
+Число строк по классам: [1241 1006]
+Число строк по классам: [1264  983]
+Матрица ошибок Noise-Aug:
+[[1205   59]
+ [  86  897]]
+
+=== Парные испытания: средние точности (%), разность и СКО (п.п.), победы ===
+add_gaussian_noise 0.2 81.231 84.262 3.031 0.77 30
+add_gaussian_noise 0.5 62.375 67.803 5.428 0.922 30
+add_gaussian_noise 1 54.938 58.109 3.17 0.758 30
+add_gaussian_noise 2 52.724 53.943 1.219 1.162 27
+add_impulse_noise 0.02 86.339 84.014 -2.325 0.597 0
+add_impulse_noise 0.05 74.949 73.657 -1.292 0.811 2
+add_impulse_noise 0.1 63.434 63.351 -0.083 0.91 13
+add_impulse_noise 0.2 55.078 55.367 0.289 1.127 16
+add_multiplicative_noise 0.1 95.554 92.338 -3.216 0.354 0
+add_multiplicative_noise 0.25 90.047 88.833 -1.215 0.499 1
+add_multiplicative_noise 0.5 78.798 80.487 1.688 0.841 30
+add_multiplicative_noise 1 64.743 68.19 3.448 0.645 30
+
+Соседей из обучения имеют 2054 тестовых строк при перемешивании
+Тест по времени {'accuracy': 0.42545616377392076, 'precision': 0.08345864661654136, 'recall': 0.6065573770491803, 'f1': 0.14672835426305353}
+[[ 845 1219]
+ [  72  111]]
+Графики сохранены: 'eeg_hyperparams_and_clean.png' и 'eeg_noise_robustness_comparison.png'
